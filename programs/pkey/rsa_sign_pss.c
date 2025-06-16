@@ -27,9 +27,9 @@ int main(void)
 }
 #else
 
-#include "mbedtls/entropy.h"
-#include "mbedtls/ctr_drbg.h"
-#include "mbedtls/rsa.h"
+#include "mbedtls/private/entropy.h"
+#include "mbedtls/private/ctr_drbg.h"
+#include "mbedtls/private/rsa.h"
 #include "mbedtls/pk.h"
 
 #include <stdio.h>

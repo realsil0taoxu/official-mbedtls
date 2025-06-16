@@ -25,10 +25,10 @@ int main(void)
 #else
 
 #include "mbedtls/pk.h"
-#include "mbedtls/ecdsa.h"
-#include "mbedtls/rsa.h"
-#include "mbedtls/entropy.h"
-#include "mbedtls/ctr_drbg.h"
+#include "mbedtls/private/ecdsa.h"
+#include "mbedtls/private/rsa.h"
+#include "mbedtls/private/entropy.h"
+#include "mbedtls/private/ctr_drbg.h"
 
 #include <stdio.h>
 #include <stdlib.h>
