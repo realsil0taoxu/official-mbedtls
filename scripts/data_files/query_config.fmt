@@ -48,7 +48,7 @@
 #include "mbedtls/memory_buffer_alloc.h"
 #include "mbedtls/net_sockets.h"
 #include "mbedtls/nist_kw.h"
-#include "mbedtls/private/oid.h"
+#include "mbedtls/oid.h"
 #include "mbedtls/pem.h"
 #include "mbedtls/pk.h"
 #include "mbedtls/private/pkcs12.h"
