@@ -218,7 +218,7 @@ foreach my $match (@matches)
         if (grep(/^$include_name$/, @private_header_files)) {
             $include_name = "private/" . $include_name;
         }
-        
+
         $headers .= "\n#include \"mbedtls/${include_name}.h\"\n".
                     "#endif\n\n" if ($include_name ne "");
         ${$old_define_name}   = $define_name;
