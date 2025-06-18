@@ -44,6 +44,13 @@ my @high_level_modules = qw( CIPHER ECP MD
                              PEM PK PKCS12 PKCS5
                              RSA SSL X509 PKCS7 );
 
+my @private_header_files = qw( aes aria bignum block_cipher camellia ccm chacha20
+                               chachapoly cipher cmac config_adjust_legacy_from_psa
+                               config_adjust_psa_superset_legacy config_adjust_test_accelerators
+                               config_psa ctr_drbg des dhm ecdh ecdsa ecjpake ecp entropy
+                               error_common gcm hmac_drbg md5 oid pkcs12 pkcs5 poly1305
+                               ripemd160 rsa sha1 sha256 sha3 sha512 );
+
 undef $/;
 
 open(FORMAT_FILE, '<:crlf', "$error_format_file") or die "Opening error format file '$error_format_file': $!";
@@ -52,6 +59,10 @@ close(FORMAT_FILE);
 
 my @files = glob qq("$crypto_include_dir/*.h");
 push(@files, glob qq("$tls_include_dir/*.h"));
+
+push(@files, glob qq("$crypto_include_dir/private/*.h"));
+push(@files, glob qq("$tls_include_dir/private/*.h"));
+
 my @necessary_include_files;
 my @matches;
 foreach my $file (@files) {
@@ -203,6 +214,11 @@ foreach my $match (@matches)
                               if ($include_name ne "");
         }
         ${$code_check} .= "\n";
+
+        if (grep(/^$include_name$/, @private_header_files)) {
+            $include_name = "private/" . $include_name;
+        }
+
         $headers .= "\n#include \"mbedtls/${include_name}.h\"\n".
                     "#endif\n\n" if ($include_name ne "");
         ${$old_define_name}   = $define_name;
