@@ -208,6 +208,10 @@ static inline void mbedtls_xor(unsigned char *r,
         return;
     }
 #endif
+#if defined(MBEDTLS_COMPILER_IS_GCC) && __has_builtin(__builtin_constant_p)
+    if (__builtin_constant_p(n) && n % 16 == 0)
+	    return;
+#endif
 #elif defined(MBEDTLS_ARCH_IS_X64) || defined(MBEDTLS_ARCH_IS_ARM64)
     /* This codepath probably only makes sense on architectures with 64-bit registers */
     for (; (i + 8) <= n; i += 8) {
@@ -219,6 +223,10 @@ static inline void mbedtls_xor(unsigned char *r,
         return;
     }
 #endif
+#if defined(MBEDTLS_COMPILER_IS_GCC) && __has_builtin(__builtin_constant_p)
+    if (__builtin_constant_p(n) && n % 8 == 0)
+	    return;
+#endif
 #else
     for (; (i + 4) <= n; i += 4) {
         uint32_t x = mbedtls_get_unaligned_uint32(a + i) ^ mbedtls_get_unaligned_uint32(b + i);
@@ -228,6 +236,10 @@ static inline void mbedtls_xor(unsigned char *r,
     if (n % 4 == 0) {
         return;
     }
+#endif
+#if defined(MBEDTLS_COMPILER_IS_GCC) && __has_builtin(__builtin_constant_p)
+    if (__builtin_constant_p(n) && n % 4 == 0)
+	    return;
 #endif
 #endif
 #endif
