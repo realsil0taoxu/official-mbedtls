@@ -52,7 +52,6 @@
 #define MBEDTLS_PK_C
 #define MBEDTLS_PK_PARSE_C
 #define MBEDTLS_PSA_BUILTIN_GET_ENTROPY
-#define MBEDTLS_PSA_CRYPTO_RNG_HASH PSA_ALG_SHA_256
 
 /* For test certificates */
 #define MBEDTLS_BASE64_C
