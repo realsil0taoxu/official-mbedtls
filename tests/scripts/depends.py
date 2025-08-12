@@ -185,6 +185,14 @@ If what is False, announce that the job has failed.'''
         c_name = None
         exe_name = None
         header = '#include "mbedtls/build_info.h"\n'
+        # Check the configuration entries againist the shared reverse dependencies
+        shared_deps = set(self.config_settings.keys() & set(SHARED_REVERSE_DEPENDENCIES))
+
+        # Only toggle B if A is turned on but not disable B when A is turned off.
+        if shared_deps and not self.name.startswith('!'):
+            for key in shared_deps:
+                for sd in SHARED_REVERSE_DEPENDENCIES[key]:
+                    self.config_settings[sd] = True
 
         # Generate a C error directive for each setting to test if it is active
         for option, value in sorted(self.config_settings.items()):
@@ -329,6 +337,16 @@ REVERSE_DEPENDENCIES = {
     'PSA_WANT_ALG_SHA_512': ['MBEDTLS_SHA512_USE_A64_CRYPTO_IF_PRESENT',
                              'MBEDTLS_SHA512_USE_A64_CRYPTO_ONLY'],
     'PSA_WANT_ALG_ECB_NO_PADDING' : ['MBEDTLS_NIST_KW_C'],
+}
+
+# Needed for cases when enabling A requires enabling B, but disabling
+# A should not disable B, because B is needed by C, D, E and so on.
+# Entries from this dictionary are added in REVERSE_DEPENDENCIES
+# when running a normal test but not when running the complimentary test.
+SHARED_REVERSE_DEPENDENCIES = {
+        'PSA_WANT_ALG_SHA_224': ['MBEDTLS_PSA_CRYPTO_RNG_HASH'],
+        'PSA_WANT_ALG_SHA_256': ['MBEDTLS_PSA_CRYPTO_RNG_HASH'],
+        'PSA_WANT_ALG_SHA_512': ['MBEDTLS_PSA_CRYPTO_RNG_HASH'],
 }
 
 # If an option is tested in an exclusive test, alter the following defines.
